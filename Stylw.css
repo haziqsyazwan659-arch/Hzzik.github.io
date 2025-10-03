@@ -1,0 +1,571 @@
+body {
+  background-color: rgba(231, 212, 164, 0.336);
+}
+/* warna asli : rgba(231, 212, 164, 0.336) */
+
+.jumbotron {
+  padding: 7rem 1rem;
+}
+
+.loader2 {
+  height: 50px;
+  width: 20rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+
+.dot-two {
+  background-color: black;
+  height: 30px;
+  width: 30px;
+  border-radius: 50%;
+  padding: 4px;
+  color: white;
+  box-shadow: 0 0 10px rgb(255, 103, 15);
+}
+
+.dot-one,
+.dot-three {
+  background-color: rgb(255, 38, 0);
+  height: 30px;
+  width: 20px;
+  border-radius: 50%;
+  text-align: center;
+  box-shadow: 0 0 10px rgb(255, 103, 15);
+  animation: flap-wings 1s infinite ease-in-out;
+}
+
+.dot-two {
+  position: relative;
+  height: 30px;
+  width: 30px;
+  border-radius: 50%;
+  background-color: black;
+  animation: flap-wings 1s infinite ease-in-out;
+  animation-delay: 0.1s;
+}
+
+.dot-two::before,
+.dot-two::after {
+  content: "";
+  position: absolute;
+  background-color: black;
+}
+
+.dot-two::before {
+  height: 20px;
+  width: 10px;
+  bottom: 20px;
+  left: 1px;
+  border-radius: 50% 50% 0 0;
+  transform: rotate(-20deg);
+}
+
+.dot-two::after {
+  height: 20px;
+  width: 10px;
+  bottom: 20px;
+  left: 19px;
+  transform: rotate(20deg);
+  border-radius: 50% 50% 0 0;
+}
+
+.dot-one::before,
+.dot-one::after,
+.dot-three::before,
+.dot-three::after {
+  content: "";
+  position: absolute;
+  background-color: white;
+}
+
+@keyframes flap-wings {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.continue-application {
+  --color: #fff;
+  --background: #404660;
+  --background-hover: #3a4059;
+  --background-left: #2b3044;
+  --folder: #f3e9cb;
+  --folder-inner: #beb393;
+  --paper: #ffffff;
+  --paper-lines: #bbc1e1;
+  --paper-behind: #e1e6f9;
+  --pencil-cap: #fff;
+  --pencil-top: #275efe;
+  --pencil-middle: #fff;
+  --pencil-bottom: #5c86ff;
+  --shadow: rgba(13, 15, 25, 0.2);
+  border: none;
+  outline: none;
+  cursor: pointer;
+  position: relative;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 19px;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  padding: 17px 29px 17px 69px;
+  transition: background 0.3s;
+  color: var(--color);
+  background: var(--bg, var(--background));
+}
+
+.continue-application > div {
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 53px;
+  position: absolute;
+  overflow: hidden;
+  border-radius: 5px 0 0 5px;
+  background: var(--background-left);
+}
+
+.continue-application > div .folder {
+  width: 23px;
+  height: 27px;
+  position: absolute;
+  left: 15px;
+  top: 13px;
+}
+
+.continue-application > div .folder .top {
+  left: 0;
+  top: 0;
+  z-index: 2;
+  position: absolute;
+  transform: translateX(var(--fx, 0));
+  transition: transform 0.4s ease var(--fd, 0.3s);
+}
+
+.continue-application > div .folder .top svg {
+  width: 24px;
+  height: 27px;
+  display: block;
+  fill: var(--folder);
+  transform-origin: 0 50%;
+  transition: transform 0.3s ease var(--fds, 0.45s);
+  transform: perspective(120px) rotateY(var(--fr, 0deg));
+}
+
+.continue-application > div .folder:before,
+.continue-application > div .folder:after,
+.continue-application > div .folder .paper {
+  content: "";
+  position: absolute;
+  left: var(--l, 0);
+  top: var(--t, 0);
+  width: var(--w, 100%);
+  height: var(--h, 100%);
+  border-radius: 1px;
+  background: var(--b, var(--folder-inner));
+}
+
+.continue-application > div .folder:before {
+  box-shadow: 0 1.5px 3px var(--shadow), 0 2.5px 5px var(--shadow), 0 3.5px 7px var(--shadow);
+  transform: translateX(var(--fx, 0));
+  transition: transform 0.4s ease var(--fd, 0.3s);
+}
+
+.continue-application > div .folder:after,
+.continue-application > div .folder .paper {
+  --l: 1px;
+  --t: 1px;
+  --w: 21px;
+  --h: 25px;
+  --b: var(--paper-behind);
+}
+
+.continue-application > div .folder:after {
+  transform: translate(var(--pbx, 0), var(--pby, 0));
+  transition: transform 0.4s ease var(--pbd, 0s);
+}
+
+.continue-application > div .folder .paper {
+  z-index: 1;
+  --b: var(--paper);
+}
+
+.continue-application > div .folder .paper:before,
+.continue-application > div .folder .paper:after {
+  content: "";
+  width: var(--wp, 14px);
+  height: 2px;
+  border-radius: 1px;
+  transform: scaleY(0.5);
+  left: 3px;
+  top: var(--tp, 3px);
+  position: absolute;
+  background: var(--paper-lines);
+  box-shadow: 0 12px 0 0 var(--paper-lines), 0 24px 0 0 var(--paper-lines);
+}
+
+.continue-application > div .folder .paper:after {
+  --tp: 6px;
+  --wp: 10px;
+}
+
+.continue-application > div .pencil {
+  height: 2px;
+  width: 3px;
+  border-radius: 1px 1px 0 0;
+  top: 8px;
+  left: 105%;
+  position: absolute;
+  z-index: 3;
+  transform-origin: 50% 19px;
+  background: var(--pencil-cap);
+  transform: translateX(var(--pex, 0)) rotate(35deg);
+  transition: transform 0.4s ease var(--pbd, 0s);
+}
+
+.continue-application > div .pencil:before,
+.continue-application > div .pencil:after {
+  content: "";
+  position: absolute;
+  display: block;
+  background: var(--b, linear-gradient(var(--pencil-top) 55%, var(--pencil-middle) 55.1%, var(--pencil-middle) 60%, var(--pencil-bottom) 60.1%));
+  width: var(--w, 5px);
+  height: var(--h, 20px);
+  border-radius: var(--br, 2px 2px 0 0);
+  top: var(--t, 2px);
+  left: var(--l, -1px);
+}
+
+.continue-application > div .pencil:before {
+  -webkit-clip-path: polygon(0 5%, 5px 5%, 5px 17px, 50% 20px, 0 17px);
+  clip-path: polygon(0 5%, 5px 5%, 5px 17px, 50% 20px, 0 17px);
+}
+
+.continue-application > div .pencil:after {
+  --b: none;
+  --w: 3px;
+  --h: 6px;
+  --br: 0 2px 1px 0;
+  --t: 3px;
+  --l: 3px;
+  border-top: 1px solid var(--pencil-top);
+  border-right: 1px solid var(--pencil-top);
+}
+
+.continue-application:before,
+.continue-application:after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--color);
+  transform-origin: 9px 1px;
+  transform: translateX(var(--cx, 0)) scale(0.5) rotate(var(--r, -45deg));
+  top: 26px;
+  right: 16px;
+  transition: transform 0.3s;
+}
+
+.continue-application:after {
+  --r: 45deg;
+}
+
+.continue-application:hover {
+  --cx: 2px;
+  --bg: var(--background-hover);
+  --fx: -40px;
+  --fr: -60deg;
+  --fd: 0.15s;
+  --fds: 0s;
+  --pbx: 3px;
+  --pby: -3px;
+  --pbd: 0.15s;
+  --pex: -24px;
+}
+
+a:link {
+  text-decoration: none;
+}
+
+#hantu {
+  position: relative;
+  top: 33px;
+}
+
+#About {
+  padding-top: 1rem;
+}
+
+.open-file {
+  background-color: #404660;
+  width: 140px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  border: 1px solid #ffffff;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.3s;
+  border-radius: 10px;
+}
+.file-wrapper {
+  width: 15px;
+  height: auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  position: relative;
+}
+.file-wrapper svg {
+  width: 100%;
+}
+.file-front {
+  position: absolute;
+  width: 100%;
+  height: 70%;
+  border: 2px solid rgb(255, 255, 255);
+  border-bottom: 1px solid rgb(231, 231, 231);
+  transform: skewX(-40deg);
+  transform-origin: bottom right;
+  background-color: rgb(255, 255, 255);
+  transition: all 0.5s;
+  bottom: 0;
+}
+.open-file:hover .file-front {
+  height: 50%;
+  transform-origin: bottom right;
+  transform: skewX(-55deg);
+}
+.open-file:hover {
+  box-shadow: 0px 10px 10px rgb(255, 255, 255);
+}
+
+.container4 {
+  padding-top: 20px;
+}
+
+/* Form Project */
+
+.form-container {
+  width: 400px;
+  background: linear-gradient(#212121, #212121) padding-box, linear-gradient(145deg, transparent 25%, #0004dd, #1eff00, rgb(255, 51, 0)) border-box;
+  border: 4px solid transparent;
+  padding: 32px 24px;
+  font-size: 14px;
+  font-family: inherit;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-sizing: border-box;
+  border-radius: 16px;
+  background-size: 200% 100%;
+  animation: gradient 5s ease infinite;
+}
+
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.form-container button:active {
+  scale: 0.95;
+}
+
+.form-container .form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-container .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.form-container .form-group label {
+  display: block;
+  margin-bottom: 5px;
+  color: #717171;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.form-container .form-group input {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 8px;
+  color: #fff;
+  font-family: inherit;
+  background-color: transparent;
+  border: 1px solid #414141;
+}
+
+.form-container .form-group textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 8px;
+  resize: none;
+  color: #fff;
+  height: 96px;
+  border: 1px solid #414141;
+  background-color: transparent;
+  font-family: inherit;
+}
+
+.form-container .form-group input::placeholder {
+  opacity: 0.5;
+}
+
+.form-container .form-group input:focus {
+  outline: none;
+  border-color: #0400ff;
+}
+
+.form-container .form-group textarea:focus {
+  outline: none;
+  border-color: #0400ff;
+}
+
+.form-container .form-submit-btn {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  align-self: flex-start;
+  font-family: inherit;
+  color: #717171;
+  font-weight: 600;
+  width: 40%;
+  background: #313131;
+  border: 1px solid #414141;
+  padding: 12px 16px;
+  font-size: inherit;
+  gap: 8px;
+  margin-top: 8px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.form-container .form-submit-btn:hover {
+  background-color: #1100ff;
+  border-color: #1900ff;
+  box-shadow: 0 0 39px rgb(0, 26, 175);
+}
+h6 {
+  color: white;
+}
+
+#Project {
+  padding-bottom: 4rem;
+}
+
+/* and form */
+
+.cont {
+  padding-top: 4rem;
+}
+
+/* order */
+.card {
+  width: 190px;
+  height: 254px;
+  background: rgb(45, 45, 45);
+  box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.2);
+  transition-duration: 0.5s;
+}
+
+.title {
+  text-align: center;
+  margin-top: 0.5em;
+  font-weight: bold;
+  font-size: x-large;
+  color: rgb(200, 200, 200);
+}
+
+.pricecontainer {
+  width: 100%;
+  margin-top: 0.7em;
+  background-color: rgb(30, 30, 30);
+  box-shadow: inset 0px 0px 2em rgba(0, 0, 0, 0.3);
+}
+
+.price {
+  text-align: center;
+  color: rgb(180, 180, 180);
+  font-size: x-large;
+  font-weight: bold;
+  padding: 0.75em 0 0 0;
+  position: relative;
+  top: 25px;
+}
+
+.pricedescriptor {
+  text-align: center;
+  color: rgb(118, 118, 118);
+  font-size: medium;
+  padding: 0 0 1em 0;
+  position: relative;
+  bottom: 4rem;
+}
+
+.includes {
+  text-align: center;
+  color: rgb(110, 110, 110);
+  margin-top: 0.6em;
+  font-size: small;
+  font-weight: bold;
+}
+
+.benefitlist li {
+  color: rgb(150, 150, 150);
+  font-size: small;
+  text-align: center;
+}
+
+.benefitlist li:nth-child(1) {
+  margin-top: 0.4em;
+}
+
+.btncontainer {
+  text-align: center;
+}
+
+.btncontainer button {
+  margin-top: 1em;
+  padding: 0.5em 0.8em 0.5em 0.8em;
+  border-style: none;
+  border-radius: 1000000px;
+  color: rgb(239, 239, 239);
+  font-weight: bold;
+  background-image: linear-gradient(45deg, rgba(231, 212, 164, 0.336) 0%, rgba(231, 212, 164, 0.336) 100%);
+  transition: box-shadow 0.15s ease-in-out;
+  position: relative;
+  bottom: 25px;
+}
+
+.btncontainer button:hover {
+  box-shadow: inset 0px 0px 5px rgb(0, 0, 0);
+  transition: box-shadow 0.15s ease-in-out;
+}
